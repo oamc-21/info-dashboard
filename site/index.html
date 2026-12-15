@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguimiento del proyecto</title>
+<meta name="color-scheme" content="light dark">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --soft: #f4f5f6;
+    --ink: #191919;
+    --muted: #5f6368;
+    --line: #e2e5e8;
+    --series: #257de0;
+    --c-progreso: #1f6fc7;   --c-progreso-bg: #e6f0fb;
+    --c-espera: #8a5a00;     --c-espera-bg: #fdf1d4;
+    --c-backlog: #4d5358;    --c-backlog-bg: #eceef0;
+    --warn-bg: #fdf1d4; --warn-ink: #6b4600;
+    --radius: 12px;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #15191b;
+      --surface: #1b2124;
+      --soft: #232a2e;
+      --ink: #eef0f1;
+      --muted: #a2a9ae;
+      --line: #2e373c;
+      --series: #338ced;
+      --c-progreso: #7fb4f0;  --c-progreso-bg: #1c3550;
+      --c-espera: #f0c56a;    --c-espera-bg: #433618;
+      --c-backlog: #c0c6ca;   --c-backlog-bg: #2b3338;
+      --warn-bg: #433618; --warn-ink: #f0d9a0;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  h1, h2, h3, p { margin: 0; }
+  a { color: inherit; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .eyebrow { font: 500 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+  header.top { padding: 36px 0 24px; border-bottom: 1px solid var(--line); }
+  header.top .fila { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; }
+  h1 { font-size: clamp(26px, 4.5vw, 38px); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; margin-top: 8px; }
+  .actualizado { color: var(--muted); font-size: 13.5px; text-align: right; }
+  .actualizado b { color: var(--ink); font-weight: 500; }
+  .aviso-muestra { margin-top: 16px; padding: 10px 14px; border-radius: 8px; background: var(--warn-bg); color: var(--warn-ink); font-size: 13.5px; }
+
+  nav.secciones { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav.secciones .wrap { display: flex; gap: 4px; overflow-x: auto; padding-block: 8px; scrollbar-width: none; }
+  nav.secciones a { flex: none; text-decoration: none; font-size: 13.5px; color: var(--muted); padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+  nav.secciones a:hover, nav.secciones a:focus-visible { color: var(--ink); background: var(--soft); outline: none; }
+
+  section { padding-block: 36px 4px; scroll-margin-top: 52px; }
+  .cabeza { display: flex; gap: 12px 16px; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; margin-bottom: 16px; }
+  .cabeza h2 { font-size: 21px; font-weight: 600; letter-spacing: -.01em; margin-top: 4px; }
+  .cabeza p { color: var(--muted); max-width: 62ch; margin-top: 4px; font-size: 14px; }
+  select, .boton { font: inherit; font-size: 13.5px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+  .boton { cursor: pointer; }
+  select:focus-visible, .boton:focus-visible { outline: 2px solid var(--series); outline-offset: 2px; }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+  .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; gap: 6px; align-content: start; }
+  .kpi b { font: 500 32px/1 var(--mono); letter-spacing: -.02em; }
+  .kpi span { color: var(--muted); font-size: 13.5px; line-height: 1.4; }
+  .kpi .delta { font-size: 12.5px; color: var(--muted); }
+
+  .grafico { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 12px 10px; position: relative; }
+  .grafico .scroll { overflow-x: auto; }
+  .grafico svg { display: block; width: 100%; min-width: 640px; height: auto; overflow: visible; }
+  .grafico text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+  .grafico .grid { stroke: var(--line); stroke-width: 1; }
+  .grafico .barra { fill: var(--series); }
+  .grafico .barra.actual { fill: var(--series); fill-opacity: .28; stroke: var(--series); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .grafico .col { fill: transparent; cursor: default; }
+  .grafico .col:hover + .barra, .grafico .col:focus + .barra { filter: brightness(1.12); }
+  .grafico .col:focus { outline: none; }
+  .grafico .col:focus-visible { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 3; }
+  .grafico .valor { fill: var(--ink); font-size: 12px; }
+  .tip { position: absolute; z-index: 3; pointer-events: none; background: var(--ink); color: var(--bg); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; line-height: 1.4; white-space: nowrap; transform: translate(-50%, -100%); }
+  .tip[hidden] { display: none; }
+  .nota { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+  .tabla-vista { margin-top: 12px; }
+  .tabla-vista table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  .tabla-vista th, .tabla-vista td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+  .tabla-vista td.n, .tabla-vista th.n { text-align: right; font-family: var(--mono); }
+
+  .lista { display: grid; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .lista > * + * { border-top: 1px solid var(--line); }
+  .vacio { padding: 18px 16px; color: var(--muted); font-size: 14px; }
+
+  .ticket { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; padding: 14px 16px; }
+  .ticket h3 { font-size: 15px; font-weight: 600; line-height: 1.35; }
+  .ticket h3 a { text-decoration: none; }
+  .ticket h3 a:hover { text-decoration: underline; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+  .resumen { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+  .espera { display: inline-block; margin-top: 6px; font-size: 12.5px; padding: 2px 8px; border-radius: 4px; background: var(--c-espera-bg); color: var(--c-espera); }
+  .lado { text-align: right; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .chip { font: 500 11px var(--mono); letter-spacing: .03em; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+  .chip.progreso { background: var(--c-progreso-bg); color: var(--c-progreso); }
+  .chip.espera { background: var(--c-espera-bg); color: var(--c-espera); }
+  .chip.backlog { background: var(--c-backlog-bg); color: var(--c-backlog); }
+  .chip.area { background: var(--soft); color: var(--muted); }
+  .chip.baja { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+  .medidor { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .medidor i { flex: 0 1 160px; height: 6px; border-radius: 3px; background: var(--soft); position: relative; overflow: hidden; }
+  .medidor i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); background: var(--series); }
+  .medidor span { font: 12px var(--mono); color: var(--muted); }
+
+  .pr { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 12px; padding: 10px 16px; align-items: baseline; font-size: 14px; }
+  .pr .fecha { font: 12px var(--mono); color: var(--muted); }
+  .pr a { text-decoration: none; }
+  .pr a:hover { text-decoration: underline; }
+  .pr .quien { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .mas { padding: 12px 16px; text-align: center; background: var(--soft); }
+
+  details.avisos { margin-top: 28px; font-size: 13px; color: var(--muted); }
+  details.avisos summary { cursor: pointer; }
+  details.avisos ul { margin: 8px 0 0; padding-left: 18px; }
+  footer.pie { padding-block: 28px 56px; color: var(--muted); font-size: 13px; }
+  footer.pie .wrap > div { border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 6px; }
+
+  @media (max-width: 760px) {
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ticket { grid-template-columns: minmax(0, 1fr); }
+    .lado { text-align: left; }
+    .pr { grid-template-columns: 62px minmax(0, 1fr); }
+    .pr .quien { grid-column: 2; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="fila">
+      <div>
+        <div class="eyebrow">Seguimiento del proyecto</div>
+        <h1 id="titulo">Cargando…</h1>
+      </div>
+      <div class="actualizado" id="actualizado"></div>
+    </div>
+    <div class="aviso-muestra" id="aviso-muestra" hidden></div>
+    <div class="kpis" id="kpis" aria-label="Cifras de la semana"></div>
+  </div>
+</header>
+
+<nav class="secciones" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#ritmo">Ritmo</a>
+    <a href="#progreso">En progreso</a>
+    <a href="#espera">Bloqueado o esperando</a>
+    <a href="#hecho">Lo trabajado</a>
+    <a href="#backlog">Backlog</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="ritmo">
+    <div class="cabeza">
+      <div>
+        <div class="eyebrow">Ritmo</div>
+        <h2>Cambios integrados por semana</h2>
+        <p>Cada barra cuenta los pull requests que se integraron esa semana, de lunes a domingo.</p>
+      </div>
+      <button class="boton" id="ver-tabla" type="button" aria-expanded="false" aria-controls="tabla-vista">Ver como tabla</button>
+    </div>
+    <div class="grafico" id="grafico"></div>
+    <div class="tabla-vista" id="tabla-vista" hidden></div>
+    <p class="nota" id="nota-grafico"></p>
+  </section>
+
+  <section id="progreso">
+    <div class="cabeza">
+      <div>
+        <div class="eyebrow">En progreso</div>
+        <h2>Lo que se está haciendo ahora</h2>
+        <p>Tickets en curso, en revisión o en pruebas.</p>
+      </div>
+      <label class="eyebrow">Área <select id="f-area" aria-label="Filtrar tickets por área"></select></label>
+    </div>
+    <div class="lista" id="l-progreso"></div>
+  </section>
+
+  <section id="espera">
+    <div class="cabeza">
+      <div>
+        <div class="eyebrow">Bloqueado o esperando</div>
+        <h2>Lo que depende de algo externo</h2>
+        <p>Tickets bloqueados o que esperan feedback o una decisión, con lo que esperan.</p>
+      </div>
+    </div>
+    <div class="lista" id="l-espera"></div>
+  </section>
+
+  <section id="hecho">
+    <div class="cabeza">
+      <div>
+        <div class="eyebrow">Lo trabajado</div>
+        <h2>Pull requests integrados</h2>
+        <p>Lo más reciente primero, con su fecha.</p>
+      </div>
+      <label class="eyebrow">Repositorio <select id="f-repo" aria-label="Filtrar pull requests por repositorio"></select></label>
+    </div>
+    <div class="lista" id="l-hecho"></div>
+  </section>
+
+  <section id="backlog">
+    <div class="cabeza">
+      <div>
+        <div class="eyebrow">Backlog</div>
+        <h2>Lo que falta por hacer</h2>
+        <p>Tickets por hacer o sin estado asignado.</p>
+      </div>
+    </div>
+    <div class="lista" id="l-backlog"></div>
+  </section>
+
+  <details class="avisos" id="avisos" hidden>
+    <summary id="avisos-t"></summary>
+    <ul id="avisos-l"></ul>
+  </details>
+</main>
+
+<footer class="pie">
+  <div class="wrap"><div id="pie"></div></div>
+</footer>
+
+<div class="tip" id="tip" hidden role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------------------------------------------------------------- utilidades
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      if (k === 'text') n.textContent = attrs[k];
+      else if (k === 'class') n.className = attrs[k];
+      else if (attrs[k] !== null && attrs[k] !== undefined) n.setAttribute(k, attrs[k]);
+    }
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function seguro(url) { return typeof url === 'string' && /^https:\/\//i.test(url) ? url : null; }
+  function vaciar(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+  var D = null;           // datos
+  var ZONA = 'UTC';
+  var fDia = null, fDiaHora = null;
+
+  function fmtDia(iso) { return fDia.format(new Date(iso)); }
+  function fmtDiaYMD(ymd) { return fDia.format(new Date(ymd + 'T12:00:00Z')); }
+  function plural(n, uno, varios) { return n + ' ' + (n === 1 ? uno : varios); }
+
+  // ---------------------------------------------------------------- carga
+  function cargar() {
+    return fetch('data.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('sin data.json'); return r.json().then(function (j) { return { j: j, muestra: false }; }); })
+      .catch(function () {
+        return fetch('data.sample.json', { cache: 'no-store' })
+          .then(function (r) { if (!r.ok) throw new Error('sin muestra'); return r.json().then(function (j) { return { j: j, muestra: true }; }); });
+      });
+  }
+
+  // ---------------------------------------------------------------- piezas
+  function estadoDe(id) {
+    for (var i = 0; i < D.estados.length; i++) if (D.estados[i].id === id) return D.estados[i];
+    return { id: id, nombre: id, grupo: 'backlog' };
+  }
+
+  function kpis() {
+    var s = D.semana_actual, a = s.anterior;
+    function dif(previo) { return 'La semana pasada, completa: ' + previo; }
+    var datos = [
+      [String(s.prs), 'pull requests integrados esta semana (en curso)', dif(a.prs)],
+      [String(s.cerrados), 'issues cerrados esta semana (en curso)', dif(a.cerrados)],
+      [String(D.totales.progreso), 'tickets en progreso', D.totales.espera ? D.totales.espera + ' más esperando algo' : ''],
+      [String(D.totales.backlog), 'tickets en el backlog', '']
+    ];
+    var c = document.getElementById('kpis');
+    vaciar(c);
+    datos.forEach(function (d) {
+      c.appendChild(el('div', { class: 'kpi' }, [el('b', { text: d[0] }), el('span', { text: d[1] }), d[2] ? el('span', { class: 'delta', text: d[2] }) : null]));
+    });
+  }
+
+  // gráfico de barras: una serie, marca delgada, extremo redondeado, base plana
+  function grafico() {
+    var W = 960, H = 250, L = 34, R = 8, T = 22, B = 30;
+    var semanas = D.semanas;
+    var max = Math.max.apply(null, semanas.map(function (s) { return s.prs; }).concat([4]));
+    var tope = Math.ceil(max / 4) * 4;
+    var ancho = (W - L - R) / semanas.length;
+    var bw = Math.min(34, ancho * 0.5);
+    var y = function (v) { return T + (H - T - B) * (1 - v / tope); };
+    var NS = 'http://www.w3.org/2000/svg';
+    function s(tag, attrs, text) {
+      var n = document.createElementNS(NS, tag);
+      for (var k in attrs) n.setAttribute(k, attrs[k]);
+      if (text !== undefined) n.textContent = text;
+      return n;
+    }
+    var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Pull requests integrados por semana, últimas ' + semanas.length + ' semanas' });
+    for (var g = 0; g <= 4; g++) {
+      var v = tope * g / 4;
+      svg.appendChild(s('line', { class: 'grid', x1: L, x2: W - R, y1: y(v), y2: y(v) }));
+      svg.appendChild(s('text', { x: L - 8, y: y(v) + 4, 'text-anchor': 'end' }, String(v)));
+    }
+    var tip = document.getElementById('tip');
+    var cont = document.getElementById('grafico');
+    function mostrar(i, ev) {
+      var sm = semanas[i];
+      vaciar(tip);
+      tip.appendChild(el('div', { text: 'Semana del ' + fmtDiaYMD(sm.inicio) + (sm.actual ? ' (en curso)' : '') }));
+      tip.appendChild(el('div', { text: plural(sm.prs, 'pull request', 'pull requests') + ' · ' + plural(sm.cerrados, 'issue cerrado', 'issues cerrados') }));
+      tip.hidden = false;
+      var cr = cont.getBoundingClientRect();
+      var sr = svg.getBoundingClientRect();
+      var x = sr.left - cr.left + ((L + ancho * i + ancho / 2) / W) * sr.width;
+      var yy = sr.top - cr.top + (y(sm.prs) / H) * sr.height - 28;
+      tip.style.left = Math.max(70, Math.min(cr.width - 70, x)) + 'px';
+      tip.style.top = Math.max(40, yy) + 'px';
+      if (tip.parentNode !== cont) cont.appendChild(tip);
+    }
+    function ocultar() { tip.hidden = true; }
+    semanas.forEach(function (sm, i) {
+      var x = L + ancho * i + (ancho - bw) / 2;
+      var h = (H - B) - y(sm.prs);
+      var cx = L + ancho * i;
+      var col = s('rect', { class: 'col', x: cx, y: T - 6, width: ancho, height: H - B - T + 6, tabindex: '0', 'aria-label': 'Semana del ' + fmtDiaYMD(sm.inicio) + ': ' + plural(sm.prs, 'pull request', 'pull requests') });
+      col.addEventListener('mouseenter', function (e) { mostrar(i, e); });
+      col.addEventListener('mousemove', function (e) { mostrar(i, e); });
+      col.addEventListener('mouseleave', ocultar);
+      col.addEventListener('focus', function (e) { mostrar(i, e); });
+      col.addEventListener('blur', ocultar);
+      svg.appendChild(col);
+      if (h > 0) {
+        var r = Math.min(4, h, bw / 2);
+        var d = 'M' + x + ' ' + (H - B) + 'V' + (y(sm.prs) + r) + 'Q' + x + ' ' + y(sm.prs) + ' ' + (x + r) + ' ' + y(sm.prs) +
+          'H' + (x + bw - r) + 'Q' + (x + bw) + ' ' + y(sm.prs) + ' ' + (x + bw) + ' ' + (y(sm.prs) + r) + 'V' + (H - B) + 'Z';
+        svg.appendChild(s('path', { class: 'barra' + (sm.actual ? ' actual' : ''), d: d, 'pointer-events': 'none' }));
+      }
+      var esMax = sm.prs === Math.max.apply(null, semanas.map(function (q) { return q.prs; })) && sm.prs > 0;
+      if (sm.actual || esMax) svg.appendChild(s('text', { class: 'valor', x: x + bw / 2, y: y(sm.prs) - 6, 'text-anchor': 'middle' }, String(sm.prs)));
+      svg.appendChild(s('text', { x: x + bw / 2, y: H - 10, 'text-anchor': 'middle' }, fmtDiaYMD(sm.inicio)));
+    });
+    vaciar(cont);
+    var scroll = el('div', { class: 'scroll' }, [svg]);
+    cont.appendChild(scroll);
+    cont.appendChild(tip);
+    scroll.scrollLeft = scroll.scrollWidth;
+    tip.hidden = true;
+
+    // vista de tabla
+    var t = el('table', null, [
+      el('thead', null, [el('tr', null, [el('th', { text: 'Semana que empieza el' }), el('th', { class: 'n', text: 'Pull requests' }), el('th', { class: 'n', text: 'Issues cerrados' })])]),
+      el('tbody', null, semanas.slice().reverse().map(function (sm) {
+        return el('tr', null, [el('td', { text: fmtDiaYMD(sm.inicio) + (sm.actual ? ' (en curso)' : '') }), el('td', { class: 'n', text: String(sm.prs) }), el('td', { class: 'n', text: String(sm.cerrados) })]);
+      }))
+    ]);
+    var tv = document.getElementById('tabla-vista');
+    vaciar(tv); tv.appendChild(t);
+    document.getElementById('nota-grafico').textContent = 'La última barra, con borde punteado, es la semana en curso: todavía no termina.';
+  }
+
+  function chipEstado(est) {
+    return el('span', { class: 'chip ' + est.grupo, text: est.nombre });
+  }
+
+  function tarjetaTicket(t, conEspera) {
+    var est = estadoDe(t.estado);
+    var titulo = seguro(t.url) ? el('a', { href: t.url, target: '_blank', rel: 'noopener', text: t.titulo || '(sin título)' }) : document.createTextNode(t.titulo || '(sin título)');
+    var meta = el('div', { class: 'meta' }, [chipEstado(est), t.area ? el('span', { class: 'chip area', text: t.area }) : null, t.baja ? el('span', { class: 'chip baja', text: 'baja prioridad' }) : null, el('span', { class: 'mono', text: t.id })]);
+    var cuerpo = el('div', null, [meta, el('h3', null, [titulo])]);
+    if (t.resumen) cuerpo.appendChild(el('p', { class: 'resumen', text: t.resumen }));
+    if (conEspera && t.espera) cuerpo.appendChild(el('span', { class: 'espera', text: t.espera }));
+    if (typeof t.avance === 'number') {
+      var i = el('i', { 'aria-hidden': 'true' });
+      i.style.setProperty('--p', Math.max(0, Math.min(100, t.avance)) + '%');
+      cuerpo.appendChild(el('div', { class: 'medidor' }, [i, el('span', { text: t.avance + ' %' })]));
+    }
+    return el('article', { class: 'ticket' }, [cuerpo, el('div', { class: 'lado', text: 'Actualizado ' + fmtDia(t.actualizado) })]);
+  }
+
+  function pintarLista(id, tickets, conEspera, vacio) {
+    var c = document.getElementById(id);
+    vaciar(c);
+    if (!tickets.length) { c.appendChild(el('div', { class: 'vacio', text: vacio })); return; }
+    tickets.forEach(function (t) { c.appendChild(tarjetaTicket(t, conEspera)); });
+  }
+
+  function ticketsDe(grupo) {
+    var area = document.getElementById('f-area').value;
+    return D.tickets.filter(function (t) {
+      return estadoDe(t.estado).grupo === grupo && (!area || t.area === area);
+    });
+  }
+
+  function pintarTickets() {
+    pintarLista('l-progreso', ticketsDe('progreso'), false, 'No hay tickets en progreso con este filtro.');
+    pintarLista('l-espera', ticketsDe('espera'), true, 'Nada bloqueado ni esperando algo. Buena señal.');
+    pintarLista('l-backlog', ticketsDe('backlog'), false, 'El backlog está vacío.');
+  }
+
+  var prsMostrados = 15;
+  function pintarPRs() {
+    var repo = document.getElementById('f-repo').value;
+    var lista = D.prs.filter(function (p) { return !repo || p.repo === repo; });
+    var c = document.getElementById('l-hecho');
+    vaciar(c);
+    if (!lista.length) { c.appendChild(el('div', { class: 'vacio', text: 'Todavía no hay pull requests integrados.' })); return; }
+    lista.slice(0, prsMostrados).forEach(function (p) {
+      var titulo = seguro(p.url) ? el('a', { href: p.url, target: '_blank', rel: 'noopener', text: p.titulo || '(sin título)' }) : document.createTextNode(p.titulo || '(sin título)');
+      c.appendChild(el('div', { class: 'pr' }, [
+        el('span', { class: 'fecha', text: fmtDia(p.fecha) }),
+        el('span', null, [titulo, ' ', el('span', { class: 'mono', style: 'color:var(--muted);font-size:12px', text: p.repo.split('/')[1] + '#' + p.numero })]),
+        el('span', { class: 'quien', text: p.autor || '' })
+      ]));
+    });
+    if (lista.length > prsMostrados) {
+      var b = el('button', { class: 'boton', type: 'button', text: 'Ver más (' + (lista.length - prsMostrados) + ')' });
+      b.addEventListener('click', function () { prsMostrados += 15; pintarPRs(); });
+      c.appendChild(el('div', { class: 'mas' }, [b]));
+    }
+  }
+
+  function filtros() {
+    var areas = [], repos = [];
+    D.tickets.forEach(function (t) { if (t.area && areas.indexOf(t.area) < 0) areas.push(t.area); });
+    D.prs.forEach(function (p) { if (repos.indexOf(p.repo) < 0) repos.push(p.repo); });
+    var fa = document.getElementById('f-area'), fr = document.getElementById('f-repo');
+    vaciar(fa); vaciar(fr);
+    fa.appendChild(el('option', { value: '', text: 'Todas' }));
+    areas.sort().forEach(function (a) { fa.appendChild(el('option', { value: a, text: a })); });
+    fr.appendChild(el('option', { value: '', text: 'Todos' }));
+    repos.sort().forEach(function (r) { fr.appendChild(el('option', { value: r, text: r.split('/')[1] })); });
+    fa.addEventListener('change', pintarTickets);
+    fr.addEventListener('change', function () { prsMostrados = 15; pintarPRs(); });
+  }
+
+  function encabezado(muestra) {
+    document.title = 'Seguimiento · ' + D.proyecto.titulo;
+    document.getElementById('titulo').textContent = D.proyecto.titulo;
+    var g = new Date(D.generado);
+    var hora = new Intl.DateTimeFormat('es', { hour: '2-digit', minute: '2-digit', timeZone: ZONA }).format(g);
+    var a = document.getElementById('actualizado');
+    vaciar(a);
+    a.appendChild(document.createTextNode('Actualizado el '));
+    a.appendChild(el('b', { text: fmtDia(D.generado) + ', ' + hora }));
+    if (seguro(D.proyecto.url)) {
+      a.appendChild(document.createElement('br'));
+      a.appendChild(el('a', { href: D.proyecto.url, target: '_blank', rel: 'noopener', text: 'Abrir el Project en GitHub' }));
+    }
+    if (muestra) {
+      var av = document.getElementById('aviso-muestra');
+      av.hidden = false;
+      av.textContent = 'Estás viendo datos de muestra (data.sample.json). Cuando el robot de GitHub corra por primera vez, aquí aparecerán los datos reales.';
+    }
+    document.getElementById('pie').textContent = 'Los datos salen del Project y de los pull requests de GitHub y se regeneran automáticamente. Este dashboard no lee el cuerpo de los issues, sólo títulos, estados, campos del Project y fechas.';
+    if (D.avisos && D.avisos.length) {
+      document.getElementById('avisos').hidden = false;
+      document.getElementById('avisos-t').textContent = plural(D.avisos.length, 'aviso sobre los datos', 'avisos sobre los datos');
+      var ul = document.getElementById('avisos-l');
+      vaciar(ul);
+      D.avisos.forEach(function (x) { ul.appendChild(el('li', { text: x })); });
+    }
+  }
+
+  // ---------------------------------------------------------------- arranque
+  document.getElementById('ver-tabla').addEventListener('click', function () {
+    var tv = document.getElementById('tabla-vista');
+    tv.hidden = !tv.hidden;
+    this.setAttribute('aria-expanded', String(!tv.hidden));
+    this.textContent = tv.hidden ? 'Ver como tabla' : 'Ocultar tabla';
+  });
+
+  cargar().then(function (r) {
+    D = r.j;
+    ZONA = D.zona_horaria || 'UTC';
+    fDia = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'short', timeZone: ZONA });
+    encabezado(r.muestra);
+    kpis();
+    grafico();
+    filtros();
+    pintarTickets();
+    pintarPRs();
+  }).catch(function () {
+    document.getElementById('titulo').textContent = 'No se pudieron cargar los datos';
+    var av = document.getElementById('aviso-muestra');
+    av.hidden = false;
+    av.textContent = 'No se encontró data.json. Si abriste este archivo directamente desde tu computadora, el navegador bloquea la lectura: usa la dirección publicada en GitHub Pages o un servidor local.';
+  });
+})();
+</script>
+</body>
+</html>

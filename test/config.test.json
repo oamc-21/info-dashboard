@@ -1,0 +1,82 @@
+{
+  "_nota": "Es lo único que cambia al pasar de la cuenta personal a la de la empresa: dueño, tipo de dueño, número del Project y repositorios.",
+  "proyecto": {
+    "dueno": "demo",
+    "tipo_dueno": "user",
+    "numero": 1,
+    "titulo_visible": "Mob Climática"
+  },
+  "repositorios": [
+    "demo/mob-climatica-app",
+    "demo/mob-climatica-api",
+    "demo/mob-climatica-bd"
+  ],
+  "campos": {
+    "estado": "Status",
+    "area": "Área",
+    "avance": "Avance",
+    "espera": "Espera",
+    "resumen": "Resumen para jefatura"
+  },
+  "estados": [
+    {
+      "id": "curso",
+      "nombre": "En curso",
+      "github": "En curso",
+      "grupo": "progreso"
+    },
+    {
+      "id": "revision",
+      "nombre": "En revisión",
+      "github": "En revisión",
+      "grupo": "progreso"
+    },
+    {
+      "id": "pruebas",
+      "nombre": "En pruebas",
+      "github": "En pruebas",
+      "grupo": "progreso"
+    },
+    {
+      "id": "bloqueado",
+      "nombre": "Bloqueado",
+      "github": "Bloqueado",
+      "grupo": "espera"
+    },
+    {
+      "id": "feedback",
+      "nombre": "Esperando feedback",
+      "github": "Esperando feedback",
+      "grupo": "espera"
+    },
+    {
+      "id": "decision",
+      "nombre": "Espera decisión",
+      "github": "Espera decisión",
+      "grupo": "espera"
+    },
+    {
+      "id": "porhacer",
+      "nombre": "Por hacer",
+      "github": "Por hacer",
+      "grupo": "backlog"
+    },
+    {
+      "id": "hecho",
+      "nombre": "Hecho",
+      "github": "Hecho",
+      "grupo": "hecho"
+    }
+  ],
+  "etiqueta_baja_prioridad": "baja-prioridad",
+  "zona_horaria": "America/Managua",
+  "desde": "2026-09-01",
+  "semanas_en_grafico": 12,
+  "maximo_prs_en_lista": 40,
+  "privacidad": {
+    "_nota": "El dashboard nunca lee el cuerpo de los issues. Si un título, resumen o texto contiene alguna de estas palabras, se reemplaza por [oculto] y queda un aviso en data.json.",
+    "palabras_prohibidas": [
+      "ClienteSecreto"
+    ]
+  }
+}

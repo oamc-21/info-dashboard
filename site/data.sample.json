@@ -1,0 +1,677 @@
+{
+  "version": 1,
+  "generado": "2026-12-15T16:00:00Z",
+  "zona_horaria": "America/Managua",
+  "proyecto": {
+    "titulo": "Mob Climática",
+    "url": "https://github.com/users/demo/projects/1"
+  },
+  "estados": [
+    {
+      "id": "curso",
+      "nombre": "En curso",
+      "github": "En curso",
+      "grupo": "progreso"
+    },
+    {
+      "id": "revision",
+      "nombre": "En revisión",
+      "github": "En revisión",
+      "grupo": "progreso"
+    },
+    {
+      "id": "pruebas",
+      "nombre": "En pruebas",
+      "github": "En pruebas",
+      "grupo": "progreso"
+    },
+    {
+      "id": "bloqueado",
+      "nombre": "Bloqueado",
+      "github": "Bloqueado",
+      "grupo": "espera"
+    },
+    {
+      "id": "feedback",
+      "nombre": "Esperando feedback",
+      "github": "Esperando feedback",
+      "grupo": "espera"
+    },
+    {
+      "id": "decision",
+      "nombre": "Espera decisión",
+      "github": "Espera decisión",
+      "grupo": "espera"
+    },
+    {
+      "id": "porhacer",
+      "nombre": "Por hacer",
+      "github": "Por hacer",
+      "grupo": "backlog"
+    },
+    {
+      "id": "hecho",
+      "nombre": "Hecho",
+      "github": "Hecho",
+      "grupo": "hecho"
+    },
+    {
+      "id": "sinestado",
+      "nombre": "Sin estado",
+      "grupo": "backlog"
+    }
+  ],
+  "semana_actual": {
+    "inicio": "2026-12-14",
+    "prs": 4,
+    "cerrados": 1,
+    "anterior": {
+      "prs": 6,
+      "cerrados": 2
+    }
+  },
+  "totales": {
+    "progreso": 4,
+    "espera": 3,
+    "backlog": 7,
+    "abiertos": 14
+  },
+  "semanas": [
+    {
+      "inicio": "2026-09-28",
+      "prs": 5,
+      "cerrados": 0,
+      "actual": false
+    },
+    {
+      "inicio": "2026-10-05",
+      "prs": 4,
+      "cerrados": 0,
+      "actual": false
+    },
+    {
+      "inicio": "2026-10-12",
+      "prs": 8,
+      "cerrados": 0,
+      "actual": false
+    },
+    {
+      "inicio": "2026-10-19",
+      "prs": 11,
+      "cerrados": 0,
+      "actual": false
+    },
+    {
+      "inicio": "2026-10-26",
+      "prs": 6,
+      "cerrados": 0,
+      "actual": false
+    },
+    {
+      "inicio": "2026-11-02",
+      "prs": 9,
+      "cerrados": 0,
+      "actual": false
+    },
+    {
+      "inicio": "2026-11-09",
+      "prs": 7,
+      "cerrados": 1,
+      "actual": false
+    },
+    {
+      "inicio": "2026-11-16",
+      "prs": 4,
+      "cerrados": 1,
+      "actual": false
+    },
+    {
+      "inicio": "2026-11-23",
+      "prs": 5,
+      "cerrados": 1,
+      "actual": false
+    },
+    {
+      "inicio": "2026-11-30",
+      "prs": 8,
+      "cerrados": 2,
+      "actual": false
+    },
+    {
+      "inicio": "2026-12-07",
+      "prs": 6,
+      "cerrados": 2,
+      "actual": false
+    },
+    {
+      "inicio": "2026-12-14",
+      "prs": 4,
+      "cerrados": 1,
+      "actual": true
+    }
+  ],
+  "tickets": [
+    {
+      "id": "mob-climatica-app#12",
+      "repo": "demo/mob-climatica-app",
+      "numero": 12,
+      "titulo": "Terminar el modo sin señal",
+      "estado": "curso",
+      "area": "App",
+      "avance": 70,
+      "espera": null,
+      "resumen": "Las consultas se guardan en el teléfono y se envían al volver la señal.",
+      "url": "https://github.com/demo/mob-climatica-app/issues/12",
+      "baja": false,
+      "actualizado": "2026-12-15T14:10:00Z"
+    },
+    {
+      "id": "mob-climatica-api#8",
+      "repo": "demo/mob-climatica-api",
+      "numero": 8,
+      "titulo": "Consultas por lote de hasta 3.000 filas",
+      "estado": "curso",
+      "area": "API",
+      "avance": 40,
+      "espera": null,
+      "resumen": "La carga masiva ya procesa planillas medianas; falta probar las grandes.",
+      "url": "https://github.com/demo/mob-climatica-api/issues/8",
+      "baja": false,
+      "actualizado": "2026-12-14T21:00:00Z"
+    },
+    {
+      "id": "mob-climatica-app#15",
+      "repo": "demo/mob-climatica-app",
+      "numero": 15,
+      "titulo": "Rediseño del informe en hojas",
+      "estado": "revision",
+      "area": "App",
+      "avance": 90,
+      "espera": null,
+      "resumen": "El nuevo informe está escrito y espera la revisión del equipo.",
+      "url": "https://github.com/demo/mob-climatica-app/issues/15",
+      "baja": false,
+      "actualizado": "2026-12-14T17:30:00Z"
+    },
+    {
+      "id": "mob-climatica-bd#5",
+      "repo": "demo/mob-climatica-bd",
+      "numero": 5,
+      "titulo": "Respaldo diario con restauración probada",
+      "estado": "pruebas",
+      "area": "BD",
+      "avance": 85,
+      "espera": null,
+      "resumen": "El respaldo corre cada noche; se prueba la restauración en un entorno aparte.",
+      "url": "https://github.com/demo/mob-climatica-bd/issues/5",
+      "baja": false,
+      "actualizado": "2026-12-12T19:00:00Z"
+    },
+    {
+      "id": "mob-climatica-api#11",
+      "repo": "demo/mob-climatica-api",
+      "numero": 11,
+      "titulo": "Conectar con el servicio de clima del socio",
+      "estado": "bloqueado",
+      "area": "API",
+      "avance": null,
+      "espera": "Espera que el socio habilite el volumen de consultas",
+      "resumen": "La integración está lista pero el socio limita las peticiones.",
+      "url": "https://github.com/demo/mob-climatica-api/issues/11",
+      "baja": false,
+      "actualizado": "2026-12-09T15:00:00Z"
+    },
+    {
+      "id": "mob-climatica-app#17",
+      "repo": "demo/mob-climatica-app",
+      "numero": 17,
+      "titulo": "Textos de la bienvenida",
+      "estado": "feedback",
+      "area": "App",
+      "avance": null,
+      "espera": null,
+      "resumen": "Borrador entregado a quienes lo usan; falta su opinión.",
+      "url": "https://github.com/demo/mob-climatica-app/issues/17",
+      "baja": false,
+      "actualizado": "2026-12-10T16:00:00Z"
+    },
+    {
+      "id": "mob-climatica-app#19",
+      "repo": "demo/mob-climatica-app",
+      "numero": 19,
+      "titulo": "Notificaciones por correo",
+      "estado": "decision",
+      "area": "App",
+      "avance": null,
+      "espera": "Falta decidir si se envían a todos o sólo a supervisores",
+      "resumen": null,
+      "url": "https://github.com/demo/mob-climatica-app/issues/19",
+      "baja": false,
+      "actualizado": "2026-12-08T16:00:00Z"
+    },
+    {
+      "id": "mob-climatica-api#14",
+      "repo": "demo/mob-climatica-api",
+      "numero": 14,
+      "titulo": "Límite de peticiones por usuario",
+      "estado": "porhacer",
+      "area": "API",
+      "avance": null,
+      "espera": null,
+      "resumen": null,
+      "url": "https://github.com/demo/mob-climatica-api/issues/14",
+      "baja": false,
+      "actualizado": "2026-12-02T16:00:00Z"
+    },
+    {
+      "id": "mob-climatica-app#21",
+      "repo": "demo/mob-climatica-app",
+      "numero": 21,
+      "titulo": "Idioma inglés en toda la app",
+      "estado": "porhacer",
+      "area": "App",
+      "avance": null,
+      "espera": null,
+      "resumen": null,
+      "url": "https://github.com/demo/mob-climatica-app/issues/21",
+      "baja": false,
+      "actualizado": "2026-11-30T16:00:00Z"
+    },
+    {
+      "id": "mob-climatica-bd#7",
+      "repo": "demo/mob-climatica-bd",
+      "numero": 7,
+      "titulo": "Archivar consultas de más de dos años",
+      "estado": "porhacer",
+      "area": "BD",
+      "avance": null,
+      "espera": null,
+      "resumen": null,
+      "url": "https://github.com/demo/mob-climatica-bd/issues/7",
+      "baja": true,
+      "actualizado": "2026-11-25T16:00:00Z"
+    },
+    {
+      "id": "mob-climatica-app#22",
+      "repo": "demo/mob-climatica-app",
+      "numero": 22,
+      "titulo": "Modo lectura con letra grande",
+      "estado": "porhacer",
+      "area": "App",
+      "avance": null,
+      "espera": null,
+      "resumen": null,
+      "url": "https://github.com/demo/mob-climatica-app/issues/22",
+      "baja": false,
+      "actualizado": "2026-11-22T16:00:00Z"
+    },
+    {
+      "id": "mob-climatica-api#16",
+      "repo": "demo/mob-climatica-api",
+      "numero": 16,
+      "titulo": "Ingreso con huella del equipo",
+      "estado": "porhacer",
+      "area": "API",
+      "avance": null,
+      "espera": null,
+      "resumen": null,
+      "url": "https://github.com/demo/mob-climatica-api/issues/16",
+      "baja": false,
+      "actualizado": "2026-11-20T16:00:00Z"
+    },
+    {
+      "id": "borrador-1",
+      "repo": null,
+      "numero": null,
+      "titulo": "Idea: resumen semanal por correo",
+      "estado": "porhacer",
+      "area": "App",
+      "avance": null,
+      "espera": null,
+      "resumen": null,
+      "url": null,
+      "baja": false,
+      "actualizado": "2026-11-18T16:00:00Z"
+    },
+    {
+      "id": "mob-climatica-app#23",
+      "repo": "demo/mob-climatica-app",
+      "numero": 23,
+      "titulo": "Revisar colores del mapa",
+      "estado": "sinestado",
+      "area": "App",
+      "avance": null,
+      "espera": null,
+      "resumen": null,
+      "url": "https://github.com/demo/mob-climatica-app/issues/23",
+      "baja": false,
+      "actualizado": "2026-12-13T16:00:00Z"
+    }
+  ],
+  "prs": [
+    {
+      "repo": "demo/mob-climatica-api",
+      "numero": 33,
+      "titulo": "Endpoint de consultas por lote",
+      "fecha": "2026-12-15T17:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-api/pull/33",
+      "autor": "ana-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-api",
+      "numero": 32,
+      "titulo": "Registro de errores más claro",
+      "fecha": "2026-12-15T15:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-api/pull/32",
+      "autor": "luis-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-app",
+      "numero": 35,
+      "titulo": "Ajustes de idioma",
+      "fecha": "2026-12-14T16:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-app/pull/35",
+      "autor": "marta-qa"
+    },
+    {
+      "repo": "demo/mob-climatica-app",
+      "numero": 34,
+      "titulo": "Tema claro y oscuro",
+      "fecha": "2026-12-14T14:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-app/pull/34",
+      "autor": "ana-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-api",
+      "numero": 31,
+      "titulo": "Corrige la zona horaria en los informes",
+      "fecha": "2026-12-11T18:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-api/pull/31",
+      "autor": "luis-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-bd",
+      "numero": 12,
+      "titulo": "Migración de la tabla de alertas",
+      "fecha": "2026-12-10T17:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-bd/pull/12",
+      "autor": "ana-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-api",
+      "numero": 30,
+      "titulo": "Límite de peticiones por usuario",
+      "fecha": "2026-12-09T16:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-api/pull/30",
+      "autor": "marta-qa"
+    },
+    {
+      "repo": "demo/mob-climatica-app",
+      "numero": 32,
+      "titulo": "Descarga del informe en PDF",
+      "fecha": "2026-12-08T15:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-app/pull/32",
+      "autor": "luis-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-app",
+      "numero": 33,
+      "titulo": "Avisos climáticos en la campana",
+      "fecha": "2026-12-07T19:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-app/pull/33",
+      "autor": "marta-qa"
+    },
+    {
+      "repo": "demo/mob-climatica-api",
+      "numero": 29,
+      "titulo": "Autenticación con código por correo",
+      "fecha": "2026-12-07T14:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-api/pull/29",
+      "autor": "ana-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-app",
+      "numero": 30,
+      "titulo": "Lista de consultas con filtros",
+      "fecha": "2026-12-04T18:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-app/pull/30",
+      "autor": "luis-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-api",
+      "numero": 27,
+      "titulo": "Caché de clima por zona",
+      "fecha": "2026-12-03T17:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-api/pull/27",
+      "autor": "ana-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-app",
+      "numero": 29,
+      "titulo": "Modo sin señal: guardar consultas",
+      "fecha": "2026-12-02T16:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-app/pull/29",
+      "autor": "marta-qa"
+    },
+    {
+      "repo": "demo/mob-climatica-bd",
+      "numero": 11,
+      "titulo": "Índice para búsquedas por finca",
+      "fecha": "2026-12-02T15:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-bd/pull/11",
+      "autor": "luis-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-bd",
+      "numero": 10,
+      "titulo": "Limpieza de consultas duplicadas",
+      "fecha": "2026-12-01T15:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-bd/pull/10",
+      "autor": "luis-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-app",
+      "numero": 31,
+      "titulo": "Informe de riesgo en pantalla",
+      "fecha": "2026-12-01T14:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-app/pull/31",
+      "autor": "ana-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-api",
+      "numero": 28,
+      "titulo": "Paginación en la lista de consultas",
+      "fecha": "2026-11-30T19:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-api/pull/28",
+      "autor": "marta-qa"
+    },
+    {
+      "repo": "demo/mob-climatica-app",
+      "numero": 28,
+      "titulo": "Formulario de consulta en dos pasos",
+      "fecha": "2026-11-30T14:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-app/pull/28",
+      "autor": "ana-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-api",
+      "numero": 26,
+      "titulo": "Validación de coordenadas",
+      "fecha": "2026-11-27T18:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-api/pull/26",
+      "autor": "luis-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-app",
+      "numero": 27,
+      "titulo": "Botón de GPS que funciona sin mapa",
+      "fecha": "2026-11-26T17:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-app/pull/27",
+      "autor": "ana-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-api",
+      "numero": 25,
+      "titulo": "Endpoint de consultas por lote",
+      "fecha": "2026-11-25T16:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-api/pull/25",
+      "autor": "marta-qa"
+    },
+    {
+      "repo": "demo/mob-climatica-app",
+      "numero": 26,
+      "titulo": "Mapa de la finca con marcador",
+      "fecha": "2026-11-24T15:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-app/pull/26",
+      "autor": "luis-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-api",
+      "numero": 24,
+      "titulo": "Registro de errores más claro",
+      "fecha": "2026-11-23T14:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-api/pull/24",
+      "autor": "ana-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-bd",
+      "numero": 9,
+      "titulo": "Campos de unidades por institución",
+      "fecha": "2026-11-19T17:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-bd/pull/9",
+      "autor": "ana-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-app",
+      "numero": 25,
+      "titulo": "Pantalla de inicio de sesión",
+      "fecha": "2026-11-18T16:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-app/pull/25",
+      "autor": "marta-qa"
+    },
+    {
+      "repo": "demo/mob-climatica-api",
+      "numero": 23,
+      "titulo": "Corrige la zona horaria en los informes",
+      "fecha": "2026-11-17T15:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-api/pull/23",
+      "autor": "luis-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-app",
+      "numero": 24,
+      "titulo": "Mejoras de accesibilidad en formularios",
+      "fecha": "2026-11-16T14:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-app/pull/24",
+      "autor": "ana-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-api",
+      "numero": 21,
+      "titulo": "Autenticación con código por correo",
+      "fecha": "2026-11-13T18:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-api/pull/21",
+      "autor": "luis-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-app",
+      "numero": 22,
+      "titulo": "Tema claro y oscuro",
+      "fecha": "2026-11-12T17:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-app/pull/22",
+      "autor": "ana-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-api",
+      "numero": 20,
+      "titulo": "Paginación en la lista de consultas",
+      "fecha": "2026-11-11T16:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-api/pull/20",
+      "autor": "marta-qa"
+    },
+    {
+      "repo": "demo/mob-climatica-bd",
+      "numero": 8,
+      "titulo": "Respaldo diario automático",
+      "fecha": "2026-11-10T15:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-bd/pull/8",
+      "autor": "luis-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-api",
+      "numero": 22,
+      "titulo": "Límite de peticiones por usuario",
+      "fecha": "2026-11-10T14:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-api/pull/22",
+      "autor": "ana-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-app",
+      "numero": 23,
+      "titulo": "Ajustes de idioma",
+      "fecha": "2026-11-09T19:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-app/pull/23",
+      "autor": "marta-qa"
+    },
+    {
+      "repo": "demo/mob-climatica-api",
+      "numero": 19,
+      "titulo": "Caché de clima por zona",
+      "fecha": "2026-11-09T14:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-api/pull/19",
+      "autor": "ana-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-app",
+      "numero": 19,
+      "titulo": "Informe de riesgo en pantalla",
+      "fecha": "2026-11-06T18:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-app/pull/19",
+      "autor": "luis-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-api",
+      "numero": 17,
+      "titulo": "Endpoint de consultas por lote",
+      "fecha": "2026-11-05T17:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-api/pull/17",
+      "autor": "ana-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-app",
+      "numero": 21,
+      "titulo": "Avisos climáticos en la campana",
+      "fecha": "2026-11-05T16:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-app/pull/21",
+      "autor": "marta-qa"
+    },
+    {
+      "repo": "demo/mob-climatica-app",
+      "numero": 18,
+      "titulo": "Lista de consultas con filtros",
+      "fecha": "2026-11-04T16:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-app/pull/18",
+      "autor": "marta-qa"
+    },
+    {
+      "repo": "demo/mob-climatica-api",
+      "numero": 18,
+      "titulo": "Validación de coordenadas",
+      "fecha": "2026-11-04T15:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-api/pull/18",
+      "autor": "luis-dev"
+    },
+    {
+      "repo": "demo/mob-climatica-api",
+      "numero": 16,
+      "titulo": "Registro de errores más claro",
+      "fecha": "2026-11-03T15:20:00Z",
+      "url": "https://github.com/demo/mob-climatica-api/pull/16",
+      "autor": "luis-dev"
+    }
+  ],
+  "prs_total": 80,
+  "avisos": [
+    "1 tarjeta(s) del Project no tienen estado; se muestran como \"Sin estado\" en el backlog."
+  ]
+}
