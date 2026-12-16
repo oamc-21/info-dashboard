@@ -121,7 +121,7 @@
 
   details.avisos { margin-top: 20px; font-size: 13.5px; color: var(--muted); }
   details.avisos ul { margin-top: 8px; padding-left: 18px; list-style: disc; }
-  footer.pie { padding: 28px 0 48px; color: var(--muted); font-size: 13px; }
+  main { padding-bottom: 48px; }
 
   @media (max-width: 700px) {
     .dos { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -205,7 +205,6 @@
   </details>
 </main>
 
-<footer class="pie"><div class="wrap" id="pie"></div></footer>
 <div class="tip" id="tip" hidden role="status"></div>
 
 <script>
@@ -487,7 +486,6 @@
       av.hidden = false;
       av.textContent = 'Estás viendo datos de muestra (data.sample.json). Cuando el robot de GitHub corra por primera vez, aquí aparecerán los datos reales.';
     }
-    document.getElementById('pie').textContent = 'Los datos salen del Project y de los pull requests de GitHub y se regeneran automáticamente. Este tablero no lee el cuerpo de los issues, sólo títulos, estados, campos del Project y fechas.';
     if (D.avisos && D.avisos.length) {
       document.getElementById('avisos').hidden = false;
       document.getElementById('avisos-t').textContent = plural(D.avisos.length, 'aviso sobre los datos', 'avisos sobre los datos');
