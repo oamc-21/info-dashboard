@@ -4,23 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seguimiento del proyecto</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
+<link rel="icon" type="image/png" href="icono.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
 <style>
-  /* Misma paleta y letras que el inventario de Climática */
+  /* Identidad de la app Climática: colores, letra y radios de lib/theme */
   :root {
     color-scheme: light;
-    --bg: #f1f6f5; --surface: #ffffff; --soft: #e6eff0; --ink: #12333b; --muted: #4f676d; --line: #d3e0e1;
-    --brand: #235560; --on-brand: #ffffff; --series: #4c9d45;
+    --bg: #ffffff; --surface: #eff3f6; --inner: #ffffff; --soft: #dbe6e9; --ink: #21535e; --muted: #5f6775; --line: #dbe6e9;
+    --brand: #21535e; --on-brand: #ffffff; --series: #47ab34;
     --naranja: #e68d3f; --azul: #27a9e1;
     --verde-bg: #e7f3e5; --verde: #2c6427;
     --espera-bg: #fcefe2; --espera: #8a4a0f; --espera-marca: var(--naranja);
-    --radius: 14px;
-    --disp: "Bricolage Grotesque", system-ui, sans-serif;
-    --font: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --radius: 15px;
+    --disp: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --font: "Roboto", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   }
   :root[data-tema="oscuro"] {
     color-scheme: dark;
-    --bg: #0d1719; --surface: #152427; --soft: #1e3135; --ink: #eaf3f3; --muted: #9db3b7; --line: #2c4247;
+    --bg: #0d1719; --surface: #152427; --inner: #1b2f33; --soft: #1e3135; --ink: #eaf3f3; --muted: #9db3b7; --line: #2c4247;
     --brand: #86c6d0; --on-brand: #0d1719; --series: #74c26b;
     --naranja: #dc8638; --azul: #3aa6dc;
     --verde-bg: #1d3a22; --verde: #a6dc9f;
@@ -37,8 +38,11 @@
   h1, h2 { font-family: var(--disp); line-height: 1.15; color: var(--brand); text-wrap: balance; }
   header.top { padding: 22px 0 6px; }
   header.top .wrap { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
-  .nombre { font-size: clamp(28px, 4.5vw, 40px); font-weight: 800; margin: 0; }
-  .nombre::after { content: ""; display: block; width: 56px; height: 5px; border-radius: 3px; background: var(--series); margin-top: 6px; }
+  .marca { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+  .nombre { margin: 0; line-height: 0; }
+  .nombre img { display: block; width: 190px; height: auto; }
+  :root[data-tema="oscuro"] .nombre img { background: #ffffff; border-radius: 10px; padding: 4px 8px; }
+  .apellido { font-size: 14px; color: var(--muted); border-left: 2px solid var(--series); padding-left: 12px; }
   .derecha { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 14px; color: var(--muted); }
   header.top button { font: inherit; font-size: 13.5px; color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
   .aviso-muestra { margin-top: 16px; padding: 10px 14px; border-radius: 8px; background: var(--espera-bg); color: var(--espera); font-size: 14px; }
@@ -55,7 +59,7 @@
   .punto { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
   .c-progreso { background: var(--series); } .c-espera { background: var(--espera-marca); } .c-backlog { background: var(--azul); }
 
-  .bloque { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin-top: 16px; }
+  .bloque { background: var(--surface); border: 1px solid transparent; border-radius: var(--radius); padding: 18px 20px; margin-top: 16px; }
   .bloque h2 { font-size: 17px; margin-bottom: 4px; }
   .frenado { background: var(--espera-bg); border-color: transparent; }
   .frenado h2 { color: var(--espera); }
@@ -78,7 +82,7 @@
   .medidor i { flex: 0 1 180px; height: 7px; border-radius: 4px; background: var(--soft); position: relative; overflow: hidden; }
   .medidor i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); background: var(--series); }
   .tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-top: 10px; }
-  .tarjeta { display: flex; flex-direction: column; border: 1px solid var(--line); border-top: 4px solid var(--azul); border-radius: 10px; padding: 12px 14px; }
+  .tarjeta { display: flex; flex-direction: column; background: var(--inner); border: 1px solid var(--line); border-top: 4px solid var(--azul); border-radius: 10px; padding: 12px 14px; }
   .tarjeta .t { font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
   .tarjeta .t a { text-decoration: none; } .tarjeta .t a:hover { text-decoration: underline; }
   .tarjeta .d { font-size: 14px; color: var(--muted); margin-top: 4px; flex: 1; }
@@ -89,7 +93,7 @@
   .titulo-tecnico { margin-top: 32px; font-size: 20px; }
   .cabeza { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
   .cabeza label { font-size: 13.5px; color: var(--muted); }
-  select, .boton { font: inherit; font-size: 13.5px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; }
+  select, .boton { font: inherit; font-size: 13.5px; color: var(--ink); background: var(--inner); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; }
   .boton { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--series); outline-offset: 2px; }
 
@@ -129,7 +133,7 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <h1 class="nombre" id="titulo">Cargando…</h1>
+    <div class="marca"><h1 class="nombre"><img id="logo" src="logo.svg" alt="Climática" width="190" height="63"></h1><span class="apellido">Seguimiento del proyecto</span></div>
     <div class="derecha">
       <span id="actualizado"></span>
       <a id="enlace" target="_blank" rel="noopener" hidden>Abrir en GitHub</a>
@@ -470,7 +474,7 @@
 
   function encabezado(muestra) {
     document.title = 'Seguimiento · ' + D.proyecto.titulo;
-    document.getElementById('titulo').textContent = D.proyecto.titulo;
+    document.getElementById('logo').alt = D.proyecto.titulo;
     var hora = new Intl.DateTimeFormat('es', { hour: '2-digit', minute: '2-digit', timeZone: ZONA }).format(new Date(D.generado));
     document.getElementById('actualizado').textContent = 'Actualizado el ' + fmtDia(D.generado) + ', ' + hora;
     if (seguro(D.proyecto.url)) {
@@ -528,7 +532,6 @@
     pintarPRs();
   }).catch(function () {
     document.getElementById('frase').textContent = 'No se pudieron cargar los datos';
-    document.getElementById('titulo').textContent = 'Seguimiento';
     var av = document.getElementById('aviso-muestra');
     av.hidden = false;
     av.textContent = 'No se encontró data.json. Si abriste este archivo directamente desde tu computadora, el navegador bloquea la lectura: usa la dirección publicada en GitHub Pages o un servidor local.';
