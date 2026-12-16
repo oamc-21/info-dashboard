@@ -1,141 +1,127 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-tema="claro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seguimiento del proyecto</title>
-<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
 <style>
+  /* Misma paleta y letras que el inventario de Climática */
   :root {
     color-scheme: light;
-    --bg: #ffffff;
-    --surface: #ffffff;
-    --soft: #f4f5f6;
-    --ink: #191919;
-    --muted: #5f6368;
-    --line: #e2e5e8;
-    --series: #257de0;
-    --c-progreso: #1f6fc7;   --c-progreso-bg: #e6f0fb;
-    --c-espera: #8a5a00;     --c-espera-bg: #fdf1d4;
-    --c-backlog: #4d5358;    --c-backlog-bg: #eceef0;
-    --warn-bg: #fdf1d4; --warn-ink: #6b4600;
-    --radius: 12px;
-    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --bg: #f1f6f5; --surface: #ffffff; --soft: #e6eff0; --ink: #12333b; --muted: #4f676d; --line: #d3e0e1;
+    --brand: #235560; --on-brand: #ffffff; --series: #4c9d45;
+    --naranja: #e68d3f; --azul: #27a9e1;
+    --verde-bg: #e7f3e5; --verde: #2c6427;
+    --espera-bg: #fcefe2; --espera: #8a4a0f; --espera-marca: var(--naranja);
+    --radius: 14px;
+    --disp: "Bricolage Grotesque", system-ui, sans-serif;
+    --font: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      color-scheme: dark;
-      --bg: #15191b;
-      --surface: #1b2124;
-      --soft: #232a2e;
-      --ink: #eef0f1;
-      --muted: #a2a9ae;
-      --line: #2e373c;
-      --series: #338ced;
-      --c-progreso: #7fb4f0;  --c-progreso-bg: #1c3550;
-      --c-espera: #f0c56a;    --c-espera-bg: #433618;
-      --c-backlog: #c0c6ca;   --c-backlog-bg: #2b3338;
-      --warn-bg: #433618; --warn-ink: #f0d9a0;
-    }
+  :root[data-tema="oscuro"] {
+    color-scheme: dark;
+    --bg: #0d1719; --surface: #152427; --soft: #1e3135; --ink: #eaf3f3; --muted: #9db3b7; --line: #2c4247;
+    --brand: #86c6d0; --on-brand: #0d1719; --series: #74c26b;
+    --naranja: #dc8638; --azul: #3aa6dc;
+    --verde-bg: #1d3a22; --verde: #a6dc9f;
+    --espera-bg: #3a2a1a; --espera: #f3c08f;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font); -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
-  h1, h2, h3, p { margin: 0; }
-  a { color: inherit; }
-  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-  .eyebrow { font: 500 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+  h1, h2, h3, p, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  a { color: inherit; text-underline-offset: 3px; }
+  [hidden] { display: none !important; }
 
-  header.top { padding: 36px 0 24px; border-bottom: 1px solid var(--line); }
-  header.top .fila { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; }
-  h1 { font-size: clamp(26px, 4.5vw, 38px); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; margin-top: 8px; }
-  .actualizado { color: var(--muted); font-size: 13.5px; text-align: right; }
-  .actualizado b { color: var(--ink); font-weight: 500; }
-  .aviso-muestra { margin-top: 16px; padding: 10px 14px; border-radius: 8px; background: var(--warn-bg); color: var(--warn-ink); font-size: 13.5px; }
+  h1, h2 { font-family: var(--disp); line-height: 1.15; color: var(--brand); text-wrap: balance; }
+  header.top { padding: 22px 0 6px; }
+  header.top .wrap { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+  .nombre { font-size: clamp(28px, 4.5vw, 40px); font-weight: 800; margin: 0; }
+  .nombre::after { content: ""; display: block; width: 56px; height: 5px; border-radius: 3px; background: var(--series); margin-top: 6px; }
+  .derecha { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 14px; color: var(--muted); }
+  header.top button { font: inherit; font-size: 13.5px; color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
+  .aviso-muestra { margin-top: 16px; padding: 10px 14px; border-radius: 8px; background: var(--espera-bg); color: var(--espera); font-size: 14px; }
+  .portada { padding: 32px 0 4px; }
+  .semana { color: var(--muted); font-size: 14px; }
+  .frase { font-size: clamp(24px, 4vw, 32px); margin: 6px 0 10px; max-width: 34ch; }
+  .sub { color: var(--muted); font-size: 17px; max-width: 60ch; }
 
-  nav.secciones { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
-  nav.secciones .wrap { display: flex; gap: 4px; overflow-x: auto; padding-block: 8px; scrollbar-width: none; }
-  nav.secciones a { flex: none; text-decoration: none; font-size: 13.5px; color: var(--muted); padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
-  nav.secciones a:hover, nav.secciones a:focus-visible { color: var(--ink); background: var(--soft); outline: none; }
+  .reparto { margin-top: 22px; }
+  .barra-r { display: flex; gap: 3px; height: 14px; border-radius: 7px; overflow: hidden; }
+  .barra-r i { display: block; min-width: 6px; }
+  .leyenda { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .leyenda b { color: var(--ink); }
+  .punto { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+  .c-progreso { background: var(--series); } .c-espera { background: var(--espera-marca); } .c-backlog { background: var(--azul); }
 
-  section { padding-block: 36px 4px; scroll-margin-top: 52px; }
-  .cabeza { display: flex; gap: 12px 16px; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; margin-bottom: 16px; }
-  .cabeza h2 { font-size: 21px; font-weight: 600; letter-spacing: -.01em; margin-top: 4px; }
-  .cabeza p { color: var(--muted); max-width: 62ch; margin-top: 4px; font-size: 14px; }
-  select, .boton { font: inherit; font-size: 13.5px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+  .bloque { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin-top: 16px; }
+  .bloque h2 { font-size: 17px; margin-bottom: 4px; }
+  .frenado { background: var(--espera-bg); border-color: transparent; }
+  .frenado h2 { color: var(--espera); }
+  .libre { margin-top: 16px; background: var(--verde-bg); color: var(--verde); border-radius: var(--radius); padding: 12px 20px; font-weight: 500; }
+  .marca-verde { border-top: 4px solid var(--series); }
+  .marca-marca { border-top: 4px solid var(--brand); }
+  .dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .item { padding: 12px 0; border-top: 1px solid var(--line); }
+  .bloque ul .item:first-child, .bloque h2 + p + ul .item:first-child { border-top: 0; }
+  .item .t { font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+  .item .t a { text-decoration: none; }
+  .item .t a:hover { text-decoration: underline; }
+  .item .d { font-size: 14px; color: var(--muted); margin-top: 3px; }
+  .frenado .item { border-top-color: color-mix(in srgb, var(--espera) 25%, transparent); }
+  .frenado .item .d { color: var(--espera); }
+  .datos { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; margin-top: 6px; font-size: 13px; color: var(--muted); }
+  .chip { font-size: 12.5px; font-weight: 700; padding: 1px 9px; border-radius: 999px; border: 1.5px solid var(--c, var(--line)); background: color-mix(in srgb, var(--c, var(--line)) 14%, transparent); color: var(--ink); }
+  .chip.progreso { --c: var(--series); } .chip.espera { --c: var(--naranja); } .chip.backlog { --c: var(--azul); }
+  .medidor { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .medidor i { flex: 0 1 180px; height: 7px; border-radius: 4px; background: var(--soft); position: relative; overflow: hidden; }
+  .medidor i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); background: var(--series); }
+  .tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-top: 10px; }
+  .tarjeta { display: flex; flex-direction: column; border: 1px solid var(--line); border-top: 4px solid var(--azul); border-radius: 10px; padding: 12px 14px; }
+  .tarjeta .t { font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+  .tarjeta .t a { text-decoration: none; } .tarjeta .t a:hover { text-decoration: underline; }
+  .tarjeta .d { font-size: 14px; color: var(--muted); margin-top: 4px; flex: 1; }
+  .tarjeta .d.falta { font-style: italic; }
+  .vacio { padding: 12px 0; color: var(--muted); font-size: 14.5px; }
+  .resto { font-size: 13.5px; color: var(--muted); padding-top: 8px; }
+
+  .titulo-tecnico { margin-top: 32px; font-size: 20px; }
+  .cabeza { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+  .cabeza label { font-size: 13.5px; color: var(--muted); }
+  select, .boton { font: inherit; font-size: 13.5px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; }
   .boton { cursor: pointer; }
-  select:focus-visible, .boton:focus-visible { outline: 2px solid var(--series); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--series); outline-offset: 2px; }
 
-  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
-  .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; gap: 6px; align-content: start; }
-  .kpi b { font: 500 32px/1 var(--mono); letter-spacing: -.02em; }
-  .kpi span { color: var(--muted); font-size: 13.5px; line-height: 1.4; }
-  .kpi .delta { font-size: 12.5px; color: var(--muted); }
-
-  .grafico { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 12px 10px; position: relative; }
+  .grafico { position: relative; margin-top: 12px; }
   .grafico .scroll { overflow-x: auto; }
   .grafico svg { display: block; width: 100%; min-width: 640px; height: auto; overflow: visible; }
-  .grafico text { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+  .grafico text { font-size: 11px; fill: var(--muted); }
   .grafico .grid { stroke: var(--line); stroke-width: 1; }
   .grafico .barra { fill: var(--series); }
-  .grafico .barra.actual { fill: var(--series); fill-opacity: .28; stroke: var(--series); stroke-width: 1.5; stroke-dasharray: 4 3; }
-  .grafico .col { fill: transparent; cursor: default; }
-  .grafico .col:hover + .barra, .grafico .col:focus + .barra { filter: brightness(1.12); }
+  .grafico .barra.actual { fill-opacity: .3; stroke: var(--series); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .grafico .col { fill: transparent; }
   .grafico .col:focus { outline: none; }
   .grafico .col:focus-visible { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 3; }
   .grafico .valor { fill: var(--ink); font-size: 12px; }
   .tip { position: absolute; z-index: 3; pointer-events: none; background: var(--ink); color: var(--bg); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; line-height: 1.4; white-space: nowrap; transform: translate(-50%, -100%); }
-  .tip[hidden] { display: none; }
-  .nota { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
-  .tabla-vista { margin-top: 12px; }
-  .tabla-vista table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  .nota { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .tabla-vista table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin-top: 12px; }
   .tabla-vista th, .tabla-vista td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); }
-  .tabla-vista td.n, .tabla-vista th.n { text-align: right; font-family: var(--mono); }
+  .tabla-vista .n { text-align: right; }
 
-  .lista { display: grid; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-  .lista > * + * { border-top: 1px solid var(--line); }
-  .vacio { padding: 18px 16px; color: var(--muted); font-size: 14px; }
+  .pr { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; align-items: baseline; overflow-wrap: anywhere; }
+  .pr .fecha, .pr .quien, .mono { font-size: 12.5px; color: var(--muted); }
+  .pr a { text-decoration: none; } .pr a:hover { text-decoration: underline; }
+  .mas { padding-top: 12px; text-align: center; }
 
-  .ticket { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; padding: 14px 16px; }
-  .ticket h3 { font-size: 15px; font-weight: 600; line-height: 1.35; }
-  .ticket h3 a { text-decoration: none; }
-  .ticket h3 a:hover { text-decoration: underline; }
-  .meta { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
-  .resumen { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
-  .espera { display: inline-block; margin-top: 6px; font-size: 12.5px; padding: 2px 8px; border-radius: 4px; background: var(--c-espera-bg); color: var(--c-espera); }
-  .lado { text-align: right; font-size: 12px; color: var(--muted); white-space: nowrap; }
-  .chip { font: 500 11px var(--mono); letter-spacing: .03em; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
-  .chip.progreso { background: var(--c-progreso-bg); color: var(--c-progreso); }
-  .chip.espera { background: var(--c-espera-bg); color: var(--c-espera); }
-  .chip.backlog { background: var(--c-backlog-bg); color: var(--c-backlog); }
-  .chip.area { background: var(--soft); color: var(--muted); }
-  .chip.baja { background: transparent; border: 1px solid var(--line); color: var(--muted); }
-  .medidor { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
-  .medidor i { flex: 0 1 160px; height: 6px; border-radius: 3px; background: var(--soft); position: relative; overflow: hidden; }
-  .medidor i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); background: var(--series); }
-  .medidor span { font: 12px var(--mono); color: var(--muted); }
+  details.avisos { margin-top: 20px; font-size: 13.5px; color: var(--muted); }
+  details.avisos ul { margin-top: 8px; padding-left: 18px; list-style: disc; }
+  footer.pie { padding: 28px 0 48px; color: var(--muted); font-size: 13px; }
 
-  .pr { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 12px; padding: 10px 16px; align-items: baseline; font-size: 14px; }
-  .pr .fecha { font: 12px var(--mono); color: var(--muted); }
-  .pr a { text-decoration: none; }
-  .pr a:hover { text-decoration: underline; }
-  .pr .quien { font-size: 12px; color: var(--muted); white-space: nowrap; }
-  .mas { padding: 12px 16px; text-align: center; background: var(--soft); }
-
-  details.avisos { margin-top: 28px; font-size: 13px; color: var(--muted); }
-  details.avisos summary { cursor: pointer; }
-  details.avisos ul { margin: 8px 0 0; padding-left: 18px; }
-  footer.pie { padding-block: 28px 56px; color: var(--muted); font-size: 13px; }
-  footer.pie .wrap > div { border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 6px; }
-
-  @media (max-width: 760px) {
-    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .ticket { grid-template-columns: minmax(0, 1fr); }
-    .lado { text-align: left; }
-    .pr { grid-template-columns: 62px minmax(0, 1fr); }
+  @media (max-width: 700px) {
+    .dos { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .pr { grid-template-columns: 56px minmax(0, 1fr); }
     .pr .quien { grid-column: 2; }
   }
 </style>
@@ -143,88 +129,71 @@
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="fila">
-      <div>
-        <div class="eyebrow">Seguimiento del proyecto</div>
-        <h1 id="titulo">Cargando…</h1>
-      </div>
-      <div class="actualizado" id="actualizado"></div>
+    <h1 class="nombre" id="titulo">Cargando…</h1>
+    <div class="derecha">
+      <span id="actualizado"></span>
+      <a id="enlace" target="_blank" rel="noopener" hidden>Abrir en GitHub</a>
+      <button id="tema" type="button">Tema oscuro</button>
     </div>
-    <div class="aviso-muestra" id="aviso-muestra" hidden></div>
-    <div class="kpis" id="kpis" aria-label="Cifras de la semana"></div>
   </div>
 </header>
 
-<nav class="secciones" aria-label="Secciones">
-  <div class="wrap">
-    <a href="#ritmo">Ritmo</a>
-    <a href="#progreso">En progreso</a>
-    <a href="#espera">Bloqueado o esperando</a>
-    <a href="#hecho">Lo trabajado</a>
-    <a href="#backlog">Backlog</a>
-  </div>
-</nav>
-
 <main class="wrap">
-  <section id="ritmo">
-    <div class="cabeza">
-      <div>
-        <div class="eyebrow">Ritmo</div>
-        <h2>Cambios integrados por semana</h2>
-        <p>Cada barra cuenta los pull requests que se integraron esa semana, de lunes a domingo.</p>
-      </div>
-      <button class="boton" id="ver-tabla" type="button" aria-expanded="false" aria-controls="tabla-vista">Ver como tabla</button>
-    </div>
-    <div class="grafico" id="grafico"></div>
-    <div class="tabla-vista" id="tabla-vista" hidden></div>
-    <p class="nota" id="nota-grafico"></p>
+  <div class="aviso-muestra" id="aviso-muestra" hidden></div>
+  <div class="portada">
+    <div class="semana" id="semana"></div>
+    <h2 class="frase" id="frase"></h2>
+    <p class="sub" id="sub"></p>
+    <div class="reparto" id="reparto"></div>
+  </div>
+
+  <div id="frenado"></div>
+
+  <div class="dos">
+    <section class="bloque marca-verde">
+      <h2>Haciéndose ahora</h2>
+      <div id="l-progreso"></div>
+    </section>
+    <section class="bloque marca-marca">
+      <h2>Últimos cambios</h2>
+      <div id="l-ultimos"></div>
+    </section>
+  </div>
+
+  <section class="bloque">
+    <h2>Por hacer</h2>
+    <div id="l-porhacer"></div>
   </section>
 
-  <section id="progreso">
-    <div class="cabeza">
-      <div>
-        <div class="eyebrow">En progreso</div>
-        <h2>Lo que se está haciendo ahora</h2>
-        <p>Tickets en curso, en revisión o en pruebas.</p>
-      </div>
-      <label class="eyebrow">Área <select id="f-area" aria-label="Filtrar tickets por área"></select></label>
-    </div>
-    <div class="lista" id="l-progreso"></div>
-  </section>
+  <div id="tecnico">
+    <h2 class="titulo-tecnico">Detalle técnico</h2>
 
-  <section id="espera">
-    <div class="cabeza">
-      <div>
-        <div class="eyebrow">Bloqueado o esperando</div>
-        <h2>Lo que depende de algo externo</h2>
-        <p>Tickets bloqueados o que esperan feedback o una decisión, con lo que esperan.</p>
+    <section class="bloque">
+      <div class="cabeza">
+        <h2>Pull requests integrados por semana</h2>
+        <button class="boton" id="ver-tabla" type="button" aria-expanded="false" aria-controls="tabla-vista">Ver como tabla</button>
       </div>
-    </div>
-    <div class="lista" id="l-espera"></div>
-  </section>
+      <div class="grafico" id="grafico"></div>
+      <div class="tabla-vista" id="tabla-vista" hidden></div>
+      <p class="nota">Semanas de lunes a domingo. La barra punteada es la semana en curso: todavía no termina.</p>
+    </section>
 
-  <section id="hecho">
-    <div class="cabeza">
-      <div>
-        <div class="eyebrow">Lo trabajado</div>
-        <h2>Pull requests integrados</h2>
-        <p>Lo más reciente primero, con su fecha.</p>
+    <section class="bloque">
+      <div class="cabeza">
+        <h2>Todos los pull requests</h2>
+        <label>Repositorio <select id="f-repo"></select></label>
       </div>
-      <label class="eyebrow">Repositorio <select id="f-repo" aria-label="Filtrar pull requests por repositorio"></select></label>
-    </div>
-    <div class="lista" id="l-hecho"></div>
-  </section>
+      <div id="l-hecho"></div>
+    </section>
 
-  <section id="backlog">
-    <div class="cabeza">
-      <div>
-        <div class="eyebrow">Backlog</div>
-        <h2>Lo que falta por hacer</h2>
-        <p>Tickets por hacer o sin estado asignado.</p>
+    <section class="bloque">
+      <div class="cabeza">
+        <h2>Todas las tareas abiertas</h2>
+        <label>Área <select id="f-area"></select></label>
       </div>
-    </div>
-    <div class="lista" id="l-backlog"></div>
-  </section>
+      <div id="l-todas"></div>
+    </section>
+  </div>
 
   <details class="avisos" id="avisos" hidden>
     <summary id="avisos-t"></summary>
@@ -232,10 +201,7 @@
   </details>
 </main>
 
-<footer class="pie">
-  <div class="wrap"><div id="pie"></div></div>
-</footer>
-
+<footer class="pie"><div class="wrap" id="pie"></div></footer>
 <div class="tip" id="tip" hidden role="status"></div>
 
 <script>
@@ -279,20 +245,110 @@
     return { id: id, nombre: id, grupo: 'backlog' };
   }
 
-  function kpis() {
-    var s = D.semana_actual, a = s.anterior;
-    function dif(previo) { return 'La semana pasada, completa: ' + previo; }
-    var datos = [
-      [String(s.prs), 'pull requests integrados esta semana (en curso)', dif(a.prs)],
-      [String(s.cerrados), 'issues cerrados esta semana (en curso)', dif(a.cerrados)],
-      [String(D.totales.progreso), 'tickets en progreso', D.totales.espera ? D.totales.espera + ' más esperando algo' : ''],
-      [String(D.totales.backlog), 'tickets en el backlog', '']
-    ];
-    var c = document.getElementById('kpis');
-    vaciar(c);
-    datos.forEach(function (d) {
-      c.appendChild(el('div', { class: 'kpi' }, [el('b', { text: d[0] }), el('span', { text: d[1] }), d[2] ? el('span', { class: 'delta', text: d[2] }) : null]));
+  function tituloDe(x) {
+    var texto = x.titulo || '(sin título)';
+    return el('div', { class: 't' }, [seguro(x.url) ? el('a', { href: x.url, target: '_blank', rel: 'noopener', text: texto }) : texto]);
+  }
+
+  // Frases en lenguaje llano: es lo primero que lee quien no programa.
+  function portada() {
+    var t = D.totales, s = D.semana_actual;
+    var frase;
+    if (!t.abiertos) frase = 'No hay tareas abiertas.';
+    else if (!t.progreso && !t.espera) frase = 'Nada en marcha ni bloqueado ahora.';
+    else frase = (t.progreso ? plural(t.progreso, 'tarea en marcha', 'tareas en marcha') : 'Nada en marcha') + ' y ' +
+      (t.espera ? plural(t.espera, 'bloqueada esperando a alguien', 'bloqueadas esperando a alguien') : 'ninguna bloqueada') + '.';
+    document.getElementById('frase').textContent = frase;
+    document.getElementById('semana').textContent = 'Semana del ' + fmtDiaYMD(s.inicio);
+    document.getElementById('sub').textContent = 'En lo que va de la semana: ' +
+      (s.cerrados ? plural(s.cerrados, 'tarea terminada', 'tareas terminadas') : 'ninguna tarea terminada') + ' y ' +
+      (s.prs ? plural(s.prs, 'cambio integrado al código', 'cambios integrados al código') : 'ningún cambio integrado al código') + '.';
+
+    var partes = [['progreso', 'En marcha'], ['espera', 'Bloqueadas'], ['backlog', 'Por hacer']];
+    var barra = el('div', { class: 'barra-r', 'aria-hidden': 'true' });
+    var leyenda = el('div', { class: 'leyenda' });
+    partes.forEach(function (p) {
+      var n = t[p[0]];
+      if (n) { var i = el('i', { class: 'c-' + p[0] }); i.style.flex = n + ' 1 0'; barra.appendChild(i); }
+      leyenda.appendChild(el('span', null, [el('span', { class: 'punto c-' + p[0] }), p[1] + ' ', el('b', { text: String(n) })]));
     });
+    var r = document.getElementById('reparto');
+    vaciar(r);
+    if (t.abiertos) { r.appendChild(barra); r.appendChild(leyenda); }
+  }
+
+  // tipo: 'progreso' | 'espera' | 'todas'
+  function itemTarea(t, tipo) {
+    var est = estadoDe(t.estado);
+    var li = el('li', { class: 'item' }, [tituloDe(t)]);
+    if (tipo === 'espera') li.appendChild(el('p', { class: 'd', text: t.espera || 'No se anotó qué está esperando.' }));
+    if (t.resumen) li.appendChild(el('p', { class: 'd', text: t.resumen }));
+    if (typeof t.avance === 'number') {
+      var i = el('i', { 'aria-hidden': 'true' });
+      i.style.setProperty('--p', Math.max(0, Math.min(100, t.avance)) + '%');
+      li.appendChild(el('div', { class: 'medidor' }, [i, el('span', { text: t.avance + ' % de avance' })]));
+    }
+    li.appendChild(el('div', { class: 'datos' }, [
+      el('span', { class: 'chip ' + est.grupo, text: est.nombre }),
+      t.area ? el('span', { class: 'chip', text: t.area }) : null,
+      t.baja ? el('span', { class: 'chip', text: 'baja prioridad' }) : null,
+      tipo === 'todas' ? el('span', { class: 'mono', text: t.id }) : null,
+      el('span', { text: 'Actualizado ' + fmtDia(t.actualizado) })
+    ]));
+    return li;
+  }
+
+  function ticketsDe(grupo) {
+    return D.tickets.filter(function (t) { return estadoDe(t.estado).grupo === grupo; });
+  }
+
+  function lista(id, items, vacio, maximo) {
+    var c = document.getElementById(id);
+    vaciar(c);
+    if (!items.length) { c.appendChild(el('div', { class: 'vacio', text: vacio })); return; }
+    c.appendChild(el('ul', null, maximo ? items.slice(0, maximo) : items));
+    if (maximo && items.length > maximo) c.appendChild(el('div', { class: 'resto', text: 'y ' + (items.length - maximo) + ' más en el detalle técnico' }));
+  }
+
+  function pintarResumen() {
+    var f = document.getElementById('frenado');
+    vaciar(f);
+    var frenadas = ticketsDe('espera');
+    if (frenadas.length) {
+      f.appendChild(el('section', { class: 'bloque frenado' }, [el('h2', { text: 'Bloqueado: necesita que alguien actúe' }), el('ul', null, frenadas.map(function (t) { return itemTarea(t, 'espera'); }))]));
+    } else {
+      f.appendChild(el('div', { class: 'libre', text: '✓ Nada bloqueado ni esperando a nadie.' }));
+    }
+    lista('l-progreso', ticketsDe('progreso').map(function (t) { return itemTarea(t, 'progreso'); }), 'No hay tareas en marcha.', 6);
+    lista('l-ultimos', D.prs.map(function (p) {
+      return el('li', { class: 'item' }, [tituloDe(p), el('div', { class: 'datos' }, [el('span', { text: 'Integrado el ' + fmtDia(p.fecha) })])]);
+    }).slice(0, 5), 'Todavía no hay cambios integrados.');
+    pintarPorHacer();
+  }
+
+  function pintarPorHacer() {
+    var c = document.getElementById('l-porhacer');
+    var items = ticketsDe('backlog'), maximo = 6;
+    vaciar(c);
+    if (!items.length) { c.appendChild(el('div', { class: 'vacio', text: 'No hay tareas anotadas por hacer.' })); return; }
+    c.appendChild(el('ul', { class: 'tarjetas' }, items.slice(0, maximo).map(function (t) {
+      return el('li', { class: 'tarjeta' }, [
+        tituloDe(t),
+        el('p', { class: t.resumen ? 'd' : 'd falta', text: t.resumen || 'Todavía sin descripción.' }),
+        el('div', { class: 'datos' }, [
+          t.area ? el('span', { class: 'chip', text: t.area }) : null,
+          t.baja ? el('span', { class: 'chip', text: 'baja prioridad' }) : null,
+          t.estado === 'sinestado' ? el('span', { class: 'chip', text: 'sin estado' }) : null,
+          el('span', { text: (t.numero ? 'Tarea #' + t.numero : 'Borrador') + ' · actualizada ' + fmtDia(t.actualizado) })
+        ])
+      ]);
+    })));
+    if (items.length > maximo) c.appendChild(el('div', { class: 'resto', text: 'y ' + (items.length - maximo) + ' más en el detalle técnico' }));
+  }
+
+  function pintarTodas() {
+    var area = document.getElementById('f-area').value;
+    lista('l-todas', D.tickets.filter(function (t) { return !area || t.area === area; }).map(function (t) { return itemTarea(t, 'todas'); }), 'No hay tareas con este filtro.');
   }
 
   // gráfico de barras: una serie, marca delgada, extremo redondeado, base plana
@@ -371,46 +427,6 @@
     ]);
     var tv = document.getElementById('tabla-vista');
     vaciar(tv); tv.appendChild(t);
-    document.getElementById('nota-grafico').textContent = 'La última barra, con borde punteado, es la semana en curso: todavía no termina.';
-  }
-
-  function chipEstado(est) {
-    return el('span', { class: 'chip ' + est.grupo, text: est.nombre });
-  }
-
-  function tarjetaTicket(t, conEspera) {
-    var est = estadoDe(t.estado);
-    var titulo = seguro(t.url) ? el('a', { href: t.url, target: '_blank', rel: 'noopener', text: t.titulo || '(sin título)' }) : document.createTextNode(t.titulo || '(sin título)');
-    var meta = el('div', { class: 'meta' }, [chipEstado(est), t.area ? el('span', { class: 'chip area', text: t.area }) : null, t.baja ? el('span', { class: 'chip baja', text: 'baja prioridad' }) : null, el('span', { class: 'mono', text: t.id })]);
-    var cuerpo = el('div', null, [meta, el('h3', null, [titulo])]);
-    if (t.resumen) cuerpo.appendChild(el('p', { class: 'resumen', text: t.resumen }));
-    if (conEspera && t.espera) cuerpo.appendChild(el('span', { class: 'espera', text: t.espera }));
-    if (typeof t.avance === 'number') {
-      var i = el('i', { 'aria-hidden': 'true' });
-      i.style.setProperty('--p', Math.max(0, Math.min(100, t.avance)) + '%');
-      cuerpo.appendChild(el('div', { class: 'medidor' }, [i, el('span', { text: t.avance + ' %' })]));
-    }
-    return el('article', { class: 'ticket' }, [cuerpo, el('div', { class: 'lado', text: 'Actualizado ' + fmtDia(t.actualizado) })]);
-  }
-
-  function pintarLista(id, tickets, conEspera, vacio) {
-    var c = document.getElementById(id);
-    vaciar(c);
-    if (!tickets.length) { c.appendChild(el('div', { class: 'vacio', text: vacio })); return; }
-    tickets.forEach(function (t) { c.appendChild(tarjetaTicket(t, conEspera)); });
-  }
-
-  function ticketsDe(grupo) {
-    var area = document.getElementById('f-area').value;
-    return D.tickets.filter(function (t) {
-      return estadoDe(t.estado).grupo === grupo && (!area || t.area === area);
-    });
-  }
-
-  function pintarTickets() {
-    pintarLista('l-progreso', ticketsDe('progreso'), false, 'No hay tickets en progreso con este filtro.');
-    pintarLista('l-espera', ticketsDe('espera'), true, 'Nada bloqueado ni esperando algo. Buena señal.');
-    pintarLista('l-backlog', ticketsDe('backlog'), false, 'El backlog está vacío.');
   }
 
   var prsMostrados = 15;
@@ -445,29 +461,29 @@
     areas.sort().forEach(function (a) { fa.appendChild(el('option', { value: a, text: a })); });
     fr.appendChild(el('option', { value: '', text: 'Todos' }));
     repos.sort().forEach(function (r) { fr.appendChild(el('option', { value: r, text: r.split('/')[1] })); });
-    fa.addEventListener('change', pintarTickets);
+    // Un filtro con una sola opción posible sólo estorba.
+    fa.parentNode.hidden = !areas.length;
+    fr.parentNode.hidden = repos.length < 2;
+    fa.addEventListener('change', pintarTodas);
     fr.addEventListener('change', function () { prsMostrados = 15; pintarPRs(); });
   }
 
   function encabezado(muestra) {
     document.title = 'Seguimiento · ' + D.proyecto.titulo;
     document.getElementById('titulo').textContent = D.proyecto.titulo;
-    var g = new Date(D.generado);
-    var hora = new Intl.DateTimeFormat('es', { hour: '2-digit', minute: '2-digit', timeZone: ZONA }).format(g);
-    var a = document.getElementById('actualizado');
-    vaciar(a);
-    a.appendChild(document.createTextNode('Actualizado el '));
-    a.appendChild(el('b', { text: fmtDia(D.generado) + ', ' + hora }));
+    var hora = new Intl.DateTimeFormat('es', { hour: '2-digit', minute: '2-digit', timeZone: ZONA }).format(new Date(D.generado));
+    document.getElementById('actualizado').textContent = 'Actualizado el ' + fmtDia(D.generado) + ', ' + hora;
     if (seguro(D.proyecto.url)) {
-      a.appendChild(document.createElement('br'));
-      a.appendChild(el('a', { href: D.proyecto.url, target: '_blank', rel: 'noopener', text: 'Abrir el Project en GitHub' }));
+      var en = document.getElementById('enlace');
+      en.href = D.proyecto.url;
+      en.hidden = false;
     }
     if (muestra) {
       var av = document.getElementById('aviso-muestra');
       av.hidden = false;
       av.textContent = 'Estás viendo datos de muestra (data.sample.json). Cuando el robot de GitHub corra por primera vez, aquí aparecerán los datos reales.';
     }
-    document.getElementById('pie').textContent = 'Los datos salen del Project y de los pull requests de GitHub y se regeneran automáticamente. Este dashboard no lee el cuerpo de los issues, sólo títulos, estados, campos del Project y fechas.';
+    document.getElementById('pie').textContent = 'Los datos salen del Project y de los pull requests de GitHub y se regeneran automáticamente. Este tablero no lee el cuerpo de los issues, sólo títulos, estados, campos del Project y fechas.';
     if (D.avisos && D.avisos.length) {
       document.getElementById('avisos').hidden = false;
       document.getElementById('avisos-t').textContent = plural(D.avisos.length, 'aviso sobre los datos', 'avisos sobre los datos');
@@ -478,6 +494,20 @@
   }
 
   // ---------------------------------------------------------------- arranque
+  // Claro por defecto; la elección se recuerda sólo si la persona toca el botón.
+  function ponerTema(t) {
+    document.documentElement.setAttribute('data-tema', t);
+    document.getElementById('tema').textContent = t === 'oscuro' ? 'Tema claro' : 'Tema oscuro';
+  }
+  var guardado = null;
+  try { guardado = localStorage.getItem('tema'); } catch (e) {}
+  ponerTema(guardado === 'oscuro' ? 'oscuro' : 'claro');
+  document.getElementById('tema').addEventListener('click', function () {
+    var t = document.documentElement.getAttribute('data-tema') === 'oscuro' ? 'claro' : 'oscuro';
+    ponerTema(t);
+    try { localStorage.setItem('tema', t); } catch (e) {}
+  });
+
   document.getElementById('ver-tabla').addEventListener('click', function () {
     var tv = document.getElementById('tabla-vista');
     tv.hidden = !tv.hidden;
@@ -490,13 +520,15 @@
     ZONA = D.zona_horaria || 'UTC';
     fDia = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'short', timeZone: ZONA });
     encabezado(r.muestra);
-    kpis();
+    portada();
+    pintarResumen();
     grafico();
     filtros();
-    pintarTickets();
+    pintarTodas();
     pintarPRs();
   }).catch(function () {
-    document.getElementById('titulo').textContent = 'No se pudieron cargar los datos';
+    document.getElementById('frase').textContent = 'No se pudieron cargar los datos';
+    document.getElementById('titulo').textContent = 'Seguimiento';
     var av = document.getElementById('aviso-muestra');
     av.hidden = false;
     av.textContent = 'No se encontró data.json. Si abriste este archivo directamente desde tu computadora, el navegador bloquea la lectura: usa la dirección publicada en GitHub Pages o un servidor local.';
